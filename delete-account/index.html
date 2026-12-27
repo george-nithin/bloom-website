@@ -1,18 +1,92 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Delete your account – Bloom</title>
+<html lang="en"><head><meta charset="utf-8"><title>Request deletion of your data – Bloom</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%B8%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="../style.css"></head><body>
 <header><div class="w"><nav><a class="logo" href="../">Bloom</a><a href="../">Home</a><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><a href="../data-consent/">Data consent</a><a href="../delete-account/" class="on">Delete account</a><a href="../contact/">Contact</a></nav></div></header>
 <main class="w"><section class="doc">
-<h1>Delete your account and data</h1>
-<p>You can delete your Bloom account and everything linked to it at any time.</p>
-<h2>In the app</h2><ol><li>Open Bloom and go to Profile.</li><li>Choose Settings, then Delete account.</li><li>Confirm. Your account is closed right away.</li></ol>
-<h2>Without the app</h2><p>Email <a href="mailto:btechtraders18@gmail.com?subject=Delete%20my%20Bloom%20account">btechtraders18@gmail.com</a> from the address you signed up with, with the subject "Delete my Bloom account". We confirm within 7 days.</p>
-<h2>What is deleted</h2>
-<table><tr><th>Deleted</th><th>Kept, and for how long</th></tr><tr><td>Profile, cycle logs, symptoms, assessments, uploaded reports, workout and water history</td><td>Payment records required by tax law, up to 7 years. Backups are overwritten within 30 days.</td></tr></table>
-<p>Deleting your account does not cancel a Premium subscription. Cancel it in Google Play, Subscriptions.</p>
+<h1>Request deletion of your data</h1>
+<p class="d">Use this page to ask us to delete your Bloom account or personal data. You can also delete your account directly in the app.</p>
+
+<h2>Delete in the app</h2>
+<ol><li>Open Bloom and go to Profile.</li><li>Choose Settings, then Delete account.</li><li>Confirm the deletion.</li></ol>
+
+<h2>Send a deletion request</h2>
+<p>Complete the form below using the email address connected to your Bloom account. Selecting “Prepare email request” opens your email app with the details filled in. Send that message to submit your request.</p>
+<div class="note"><b>For your protection:</b> we may ask you to verify ownership of the account before deleting data. Do not include passwords, payment-card details, or other sensitive information in the request.</div>
+
+<form class="deletion-form" id="deletion-request">
+  <fieldset>
+    <legend>Account details</legend>
+    <label for="email">Bloom account email <span aria-hidden="true">*</span></label>
+    <input id="email" name="email" type="email" autocomplete="email" required>
+
+    <label for="name">Name on the account <span class="optional">(optional)</span></label>
+    <input id="name" name="name" type="text" autocomplete="name">
+  </fieldset>
+
+  <fieldset>
+    <legend>What would you like deleted?</legend>
+    <label class="choice"><input type="radio" name="request-type" value="Delete my Bloom account and all associated personal data" required> <span>My Bloom account and all associated personal data</span></label>
+    <label class="choice"><input type="radio" name="request-type" value="Delete specific data from my Bloom account"> <span>Specific data from my Bloom account</span></label>
+
+    <label for="details">Details <span class="optional">(optional; required for a specific-data request)</span></label>
+    <textarea id="details" name="details" rows="5" maxlength="1000" aria-describedby="details-help"></textarea>
+    <p class="field-help" id="details-help">For example, name the information you want deleted. Please do not include passwords or payment-card details.</p>
+  </fieldset>
+
+  <label class="choice confirm"><input type="checkbox" name="confirmation" required> <span>I understand that deleting my account and data may be permanent.</span></label>
+  <button class="btn" type="submit">Prepare email request</button>
+  <p class="form-status" id="form-status" aria-live="polite"></p>
+</form>
+
+<h2>What happens next</h2>
+<p>We will confirm receipt within 7 days. Once we verify your request, we delete your profile, cycle logs, symptoms, assessments, uploaded reports, workout history and water history. Payment records that we must retain for tax or legal reasons may be kept for up to 7 years. Backups are overwritten within 30 days.</p>
+<p>Deleting your account does not cancel a Premium subscription. Cancel it separately in Google Play under Subscriptions.</p>
+<p>If your email app does not open, email <a href="mailto:btechtraders18@gmail.com?subject=Bloom%20data%20deletion%20request">btechtraders18@gmail.com</a> from your Bloom account email with the subject “Bloom data deletion request.”</p>
 </section></main>
 <footer><div class="w"><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><a href="../data-consent/">Data consent</a><a href="../medical-disclaimer/">Medical disclaimer</a><a href="../delete-account/">Delete account</a><a href="../contact/">Contact</a><p>© 2026 Bloom. Bloom is not a substitute for medical advice.</p></div></footer>
+<script>
+(() => {
+  const form = document.getElementById("deletion-request");
+  const status = document.getElementById("form-status");
+  const details = document.getElementById("details");
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+
+    const requestType = form.querySelector('input[name="request-type"]:checked').value;
+    if (requestType.startsWith("Delete specific") && !details.value.trim()) {
+      details.setCustomValidity("Please describe the data you want deleted.");
+      form.reportValidity();
+      details.setCustomValidity("");
+      return;
+    }
+
+    const accountEmail = form.elements.email.value.trim();
+    const name = form.elements.name.value.trim() || "Not provided";
+    const requestDetails = details.value.trim() || "No additional details provided.";
+    const body = [
+      "Bloom data deletion request",
+      "",
+      "Account email: " + accountEmail,
+      "Name on account: " + name,
+      "Request: " + requestType,
+      "",
+      "Details:",
+      requestDetails,
+      "",
+      "I confirm that I am requesting deletion of the data described above."
+    ].join("\n");
+
+    status.textContent = "Your email app should open with the request ready to send.";
+    window.location.href = "mailto:btechtraders18@gmail.com?" + new URLSearchParams({
+      subject: "Bloom data deletion request",
+      body
+    }).toString();
+  });
+})();
+</script>
 </body></html>
