@@ -1,0 +1,31 @@
+User-agent: *
+Allow: /
+Disallow: /config/
+Disallow: /scripts/
+Disallow: /reports/
+Disallow: /templates/
+Disallow: /supabase/
+Disallow: /tests/
+Disallow: /*?*
+
+# Allow search & answer engine discovery bots
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+# Keep AI model training bots separate from search crawlers
+User-agent: GPTBot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+Sitemap: https://bloom-website-jade-six.vercel.app/sitemap.xml

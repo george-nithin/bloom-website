@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ovulation Calculator – WOMA</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Estimate your likely ovulation day and fertile window based on your cycle length.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://bloom-website-jade-six.vercel.app/calculators/ovulation-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WOMA">
+<meta property="og:title" content="Ovulation Calculator – WOMA">
+<meta property="og:description" content="Estimate your likely ovulation day and fertile window based on your cycle length.">
+<meta property="og:url" content="https://bloom-website-jade-six.vercel.app/calculators/ovulation-calculator/">
+<meta property="og:image" content="https://bloom-website-jade-six.vercel.app/assets/calendar.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ovulation Calculator – WOMA">
+<meta name="twitter:description" content="Estimate your likely ovulation day and fertile window based on your cycle length.">
+<meta name="twitter:image" content="https://bloom-website-jade-six.vercel.app/assets/calendar.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%B8%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bloom-website-jade-six.vercel.app/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://bloom-website-jade-six.vercel.app/calculators/"},{"@type":"ListItem","position":3,"name":"Ovulation Calculator","item":"https://bloom-website-jade-six.vercel.app/calculators/ovulation-calculator/"}]}</script>
+<script src="/assets/js/calculators.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header><div class="w"><nav aria-label="Primary navigation"><a class="logo" href="/">WOMA</a><a href="/">Home</a><a href="/health/">Health Library</a><a href="/calculators/" class="on" aria-current="page">Calculators</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></nav></div></header>
+<main id="main-content" class="w">
+<nav aria-label="Breadcrumb"><ol class="breadcrumbs"><li><a href="/">Home</a></li><li><a href="/calculators/">Calculators</a></li><li aria-current="page">Ovulation Calculator</li></ol></nav>
+<section class="lib-hero">
+  <h1>Ovulation Calculator</h1>
+  <p class="lead">Estimate your likely ovulation day and fertile window based on your cycle length.</p>
+  <span class="privacy-pill">100% local in your browser &bull; No data stored or sent</span>
+</section>
+<div class="calc-grid">
+  <form class="calc-card" data-calc-type="ovulation">
+    <div class="field">
+          <label for="field-lmp">First day of your last period</label>
+          <input id="field-lmp" name="lmp" type="date" required>
+          
+        </div><div class="field">
+          <label for="field-cycleLength">Average cycle length (days)</label>
+          <input id="field-cycleLength" name="cycleLength" type="number" min="21" max="45" value="28">
+          <div class="field-help">Ovulation is estimated ~14 days before your next period.</div>
+        </div>
+    <button class="btn" type="submit">Calculate</button>
+  </form>
+  <div id="calc-output" aria-live="polite">
+    <div class="calc-card">
+      <h2>Your results will appear here</h2>
+      <p>Enter your dates and select <strong>Calculate</strong>. Nothing you type leaves this device.</p>
+    </div>
+  </div>
+</div>
+<section class="doc">
+  <h2>How this calculation works</h2>
+  <p>Estimates ovulation by subtracting a standard 14-day luteal phase from your expected next period date (LMP + cycle length − 14 days).</p>
+  <h2>Assumptions &amp; limitations</h2>
+  <p>Luteal phase length can vary (typically 11–17 days). Do NOT use ovulation estimates as contraception or to prevent pregnancy.</p>
+  <h2>References</h2>
+  <ul><li>Wilcox AJ, Weinberg CR, Baird DD. Timing of sexual intercourse in relation to ovulation. NEJM.</li><li>NHS: Ovulation and fertility guidance.</li></ul>
+  <div class="note"><strong>Medical disclaimer:</strong> Results are general educational estimates, not a medical diagnosis or contraception method. See our <a href="/medical-disclaimer/">Medical Disclaimer</a>.</div>
+</section>
+<aside class="app-cta" aria-label="Download WOMA app">
+  <div>
+    <h2>Track your cycle and explore your estimated fertile window</h2>
+    <p>Combine calendar estimates with LH tests, basal temperature, and cervical mucus logs in WOMA.</p>
+    <a class="btn" href="https://play.google.com/store/apps/details?id=com.bloom.app.bloom" rel="noopener noreferrer" target="_blank">Get WOMA on Google Play</a>
+    <a class="btn alt" href="/calculators/">Try free health calculators</a>
+  </div>
+  <div class="app-cta-side">
+    <img class="app-cta-logo" src="/assets/logo.png" alt="WOMA app icon" width="56" height="56" loading="lazy" decoding="async">
+  </div>
+</aside>
+</main>
+<footer><div class="w">
+<a href="/health/">Health Library</a>
+<a href="/calculators/">Calculators</a>
+<a href="/about/">About</a>
+<a href="/editorial-policy/">Editorial Policy</a>
+<a href="/privacy/">Privacy</a>
+<a href="/terms/">Terms</a>
+<a href="/data-consent/">Data consent</a>
+<a href="/medical-disclaimer/">Medical disclaimer</a>
+<a href="/delete-account/">Delete account</a>
+<a href="/contact/">Contact</a>
+<p>&copy; 2026 WOMA. WOMA is not a substitute for professional medical advice.</p>
+</div></footer>
+</body>
+</html>

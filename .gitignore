@@ -6,7 +6,6 @@
 # Dependencies & caches
 node_modules/
 .cache/
-dist/
 
 # Private build reports & raw exports
 reports/private-*
