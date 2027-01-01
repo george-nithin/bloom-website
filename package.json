@@ -1,0 +1,19 @@
+{
+  "name": "bloom-website",
+  "version": "2.0.0",
+  "description": "Static women's health knowledge platform and app website for Bloom (WOMA)",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "content:fetch": "node scripts/fetch-content.js",
+    "content:audit": "node scripts/audit-content.js",
+    "content:preview": "node scripts/preview-content.js",
+    "content:generate": "node scripts/generate.js",
+    "content:validate": "node scripts/validate-content.js",
+    "preview": "node scripts/serve.js",
+    "test": "node --test tests/*.test.js"
+  }
+}

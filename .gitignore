@@ -1,0 +1,19 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies & caches
+node_modules/
+.cache/
+dist/
+
+# Private build reports & raw exports
+reports/private-*
+*.local.json
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
